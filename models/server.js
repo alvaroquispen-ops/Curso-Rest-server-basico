@@ -2,18 +2,16 @@ const express = require('express');
 const cors = require('cors');
 class Server {
     constructor() {
-        this.app = express();
-        this.port = process.env.PORT || 8080;
-        this.usuariosPath = '/api/usuarios';
+       this.app = express();
+this.port = process.env.PORT || 3000;
+this.usuariosPath = '/api/usuarios';
 
-        // 1. Llamar a los middlewares (ESTO FALTABA)
-        this.middlewares();
+// Middleware
+this.middlewares();
 
-        // 2. Llamar a las rutas
-        this.routes();
-
-        
-    }
+// Rutas de la aplicación
+this.routes();
+}
 
     // Método de middlewares que expone la carpeta 'public' (ESTO FALTABA)
     middlewares() {
