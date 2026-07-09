@@ -1,11 +1,13 @@
 const express = require('express');
 const cors = require('cors');
+const { dbConnection } = require('../database/config');
 class Server {
     constructor() {
         this.app = express();
-        this.port = process.env.PORT || 8080;
+        this.port = process.env.PORT || 3000;
         this.usuariosPath = '/api/usuarios';
-
+        // llamada a conectarDB 
+        this.conectarDB();
         // 1. Llamar a los middlewares (ESTO FALTABA)
         this.middlewares();
 
@@ -14,6 +16,9 @@ class Server {
 
         
     }
+    async conectarDB() {
+    await dbConnection();
+}
 
     // Método de middlewares que expone la carpeta 'public' (ESTO FALTABA)
     middlewares() {
